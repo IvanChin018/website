@@ -1,0 +1,1842 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aston Martin — Power, Beauty & Soul</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fontsource-fonts@latest/fonts/cinzel/css.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fontsource-fonts@latest/fonts/inter/css.css">
+    <style>
+        @import url('https://cdn.jsdelivr.net/npm/fontsource-fonts@latest/fonts/cinzel/css.css');
+        @import url('https://cdn.jsdelivr.net/npm/fontsource-fonts@latest/fonts/inter/css.css');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease;
+        }
+
+        .loader-logo {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+            .loader-logo svg {
+                width: 100%;
+                height: 100%;
+            }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: #1a1a1a;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .loader-bar::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+                width: 0%;
+                background: linear-gradient(90deg, #00d4aa, #fff);
+                animation: loadBar 2s ease forwards;
+            }
+
+        @keyframes loadBar {
+            to {
+                width: 100%;
+            }
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            letter-spacing: 8px;
+            color: #666;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-ring {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            border-radius: 50%;
+            transition: transform 0.15s ease;
+        }
+
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+        }
+
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s ease, width 0.3s, height 0.3s;
+        }
+
+            .cursor-ring.hover {
+                width: 60px;
+                height: 60px;
+                border-color: #00d4aa;
+            }
+
+        /* Navigation */
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s ease;
+        }
+
+            .nav-fixed.scrolled {
+                background: rgba(0,0,0,0.9);
+                backdrop-filter: blur(20px);
+                padding: 15px 60px;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+
+        .nav-link {
+            position: relative;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #aaa;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+            .nav-link:hover {
+                color: #fff;
+            }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: -4px;
+                left: 0;
+                width: 0;
+                height: 1px;
+                background: #00d4aa;
+                transition: width 0.3s;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/19fc7b704-4e2c-4c45-9808-2b8827d94faf.png') center/cover;
+            transform: scale(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.6) 100%);
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 100px;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(48px, 7vw, 120px);
+            line-height: 0.95;
+            font-weight: 300;
+            letter-spacing: -2px;
+        }
+
+            .hero-title .accent {
+                color: #00d4aa;
+                font-style: italic;
+            }
+
+        .hero-subtitle {
+            font-size: 14px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #888;
+            margin-top: 30px;
+        }
+
+        .hero-cta {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            padding: 18px 50px;
+            background: #fff;
+            color: #000;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn-primary:hover {
+                background: #00d4aa;
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+        .btn-outline {
+            padding: 18px 50px;
+            background: transparent;
+            color: #fff;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+            .btn-outline:hover {
+                border-color: #fff;
+                background: rgba(255,255,255,0.05);
+            }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .scroll-indicator span {
+                font-size: 10px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+                color: #666;
+            }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, #00d4aa, transparent);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scaleY(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+
+        /* Section styles */
+        .section {
+            padding: 150px 100px;
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #00d4aa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .section-label::before {
+                content: '';
+                width: 40px;
+                height: 1px;
+                background: #00d4aa;
+            }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(36px, 5vw, 72px);
+            font-weight: 300;
+            line-height: 1.1;
+        }
+
+        /* Vehicle Showcase */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .vehicle-card {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+            .vehicle-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.8s ease;
+            }
+
+            .vehicle-card:hover img {
+                transform: scale(1.1);
+            }
+
+        .vehicle-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            transition: all 0.4s;
+        }
+
+        .vehicle-card:hover .vehicle-card-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .vehicle-card-tag {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #00d4aa;
+            margin-bottom: 10px;
+        }
+
+        .vehicle-card-name {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .vehicle-card-specs {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s;
+        }
+
+        .vehicle-card:hover .vehicle-card-specs {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .spec-item {
+            text-align: left;
+        }
+
+        .spec-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .spec-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* Performance Dashboard */
+        .perf-section {
+            background: linear-gradient(180deg, #0a0a0a 0%, #111 50%, #0a0a0a 100%);
+        }
+
+        .perf-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .perf-card {
+            padding: 50px 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 4px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+            .perf-card:hover {
+                border-color: rgba(0,212,170,0.3);
+                transform: translateY(-5px);
+            }
+
+            .perf-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: linear-gradient(90deg, transparent, #00d4aa, transparent);
+                opacity: 0;
+                transition: opacity 0.4s;
+            }
+
+            .perf-card:hover::before {
+                opacity: 1;
+            }
+
+        .perf-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .perf-value {
+            font-family: 'Cinzel', serif;
+            font-size: 56px;
+            font-weight: 300;
+            color: #fff;
+        }
+
+        .perf-unit {
+            font-size: 14px;
+            color: #00d4aa;
+            letter-spacing: 2px;
+        }
+
+        .perf-label {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        /* Configurator */
+        .configurator {
+            background: #050505;
+        }
+
+        .config-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 80px;
+            align-items: center;
+        }
+
+        .config-preview {
+            position: relative;
+            height: 600px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+            .config-preview img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: all 0.6s ease;
+            }
+
+        .config-panel {
+            padding: 20px;
+        }
+
+        .config-option-group {
+            margin-bottom: 40px;
+        }
+
+        .config-option-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+            .color-swatch:hover {
+                transform: scale(1.1);
+            }
+
+            .color-swatch.active {
+                border-color: #fff;
+            }
+
+                .color-swatch.active::after {
+                    content: '✓';
+                    position: absolute;
+                    inset: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #fff;
+                    font-size: 18px;
+                    font-weight: bold;
+                }
+
+        .wheel-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .wheel-option {
+            padding: 15px 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+            .wheel-option:hover {
+                border-color: rgba(255,255,255,0.3);
+            }
+
+            .wheel-option.active {
+                border-color: #00d4aa;
+                background: rgba(0,212,170,0.1);
+                color: #00d4aa;
+            }
+
+        .config-price {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .config-price-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #888;
+        }
+
+        .config-price-value {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            font-weight: 300;
+            margin-top: 10px;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            background: #0a0a0a;
+            overflow: hidden;
+        }
+
+        .timeline {
+            display: flex;
+            gap: 0;
+            margin-top: 80px;
+            position: relative;
+        }
+
+            .timeline::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: rgba(255,255,255,0.1);
+            }
+
+        .timeline-item {
+            flex: 1;
+            padding: 0 30px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            border: 2px solid #333;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.4s;
+            z-index: 2;
+        }
+
+        .timeline-item:hover .timeline-dot, .timeline-item.active .timeline-dot {
+            background: #00d4aa;
+            border-color: #00d4aa;
+            box-shadow: 0 0 20px rgba(0,212,170,0.5);
+        }
+
+        .timeline-year {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 10px;
+            color: #666;
+            transition: color 0.4s;
+        }
+
+        .timeline-item:hover .timeline-year, .timeline-item.active .timeline-year {
+            color: #fff;
+        }
+
+        .timeline-event {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .timeline-item:nth-child(even) {
+            padding-top: 0;
+            padding-bottom: 120px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            padding-top: 120px;
+            padding-bottom: 0;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 15px;
+            margin-top: 80px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: span 2;
+            }
+
+            .gallery-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.6s ease;
+            }
+
+            .gallery-item:hover img {
+                transform: scale(1.05);
+            }
+
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item-overlay svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* Sound Visualizer */
+        .sound-section {
+            background: #000;
+        }
+
+        .sound-visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+            height: 200px;
+            margin-top: 80px;
+        }
+
+        .sound-bar {
+            width: 4px;
+            background: linear-gradient(to top, #00d4aa, #fff);
+            border-radius: 2px;
+            transition: height 0.1s ease;
+        }
+
+        .sound-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .sound-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+            .sound-btn:hover {
+                border-color: #00d4aa;
+                background: rgba(0,212,170,0.1);
+            }
+
+            .sound-btn.play {
+                width: 80px;
+                height: 80px;
+                border-color: #00d4aa;
+            }
+
+        .sound-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #888;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+            .lightbox.active {
+                display: flex;
+                opacity: 1;
+            }
+
+            .lightbox img {
+                max-width: 90%;
+                max-height: 90vh;
+                object-fit: contain;
+            }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 100px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .footer-desc {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 300px;
+        }
+
+        .footer-heading {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #00d4aa;
+            margin-bottom: 25px;
+        }
+
+        .footer-link {
+            display: block;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+            .footer-link:hover {
+                color: #fff;
+            }
+
+        .footer-bottom {
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #444;
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+            .reveal.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        /* Marquee */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+
+            .marquee-content span {
+                font-family: 'Cinzel', serif;
+                font-size: 48px;
+                font-weight: 300;
+                margin-right: 60px;
+                color: #222;
+            }
+
+                .marquee-content span.accent {
+                    color: #00d4aa;
+                    font-style: italic;
+                }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .section {
+                padding: 100px 40px;
+            }
+
+            .nav-fixed {
+                padding: 15px 30px;
+            }
+
+            .hero-content {
+                padding: 0 40px;
+            }
+
+            .vehicles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .perf-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .config-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer {
+                padding: 60px 40px;
+            }
+
+            .timeline {
+                flex-direction: column;
+            }
+
+                .timeline::before {
+                    top: 0;
+                    bottom: 0;
+                    left: 30px;
+                    right: auto;
+                    width: 1px;
+                    height: 100%;
+                }
+
+            .timeline-item {
+                padding: 0 0 0 80px !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .perf-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                padding: 0 20px;
+            }
+
+            .section {
+                padding: 80px 20px;
+            }
+
+            .nav-fixed {
+                padding: 15px 20px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                padding: 60px 20px;
+            }
+
+            .cursor-dot, .cursor-ring {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-logo">
+            <svg viewBox="0 0 120 120" fill="none">
+                <path d="M60 10 L110 35 L110 85 L60 110 L10 85 L10 35 Z" stroke="#00d4aa" stroke-width="1" fill="none" />
+                <path d="M60 25 L95 42 L95 78 L60 95 L25 78 L25 42 Z" stroke="#fff" stroke-width="0.5" fill="none" opacity="0.5" />
+                <text x="60" y="65" text-anchor="middle" fill="#fff" font-family="Cinzel" font-size="14" letter-spacing="2">AM</text>
+            </svg>
+        </div>
+        <div class="loader-bar"></div>
+        <div class="loader-text">ASTON MARTIN</div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-fixed" id="navbar">
+        <div style="display:flex;align-items:center;gap:15px;">
+            <svg width="30" height="30" viewBox="0 0 120 120" fill="none">
+                <path d="M60 10 L110 35 L110 85 L60 110 L10 85 L10 35 Z" stroke="#00d4aa" stroke-width="2" fill="none" />
+                <text x="60" y="65" text-anchor="middle" fill="#fff" font-family="Cinzel" font-size="14">AM</text>
+            </svg>
+            <span class="font-display" style="font-size:16px;letter-spacing:4px;">ASTON MARTIN</span>
+        </div>
+        <div style="display:flex;gap:40px;align-items:center;">
+            <span class="nav-link" onclick="scrollToSection('vehicles')">Vehicles</span>
+            <span class="nav-link" onclick="scrollToSection('performance')">Performance</span>
+            <span class="nav-link" onclick="scrollToSection('configurator')">Configure</span>
+            <span class="nav-link" onclick="scrollToSection('heritage')">Heritage</span>
+            <span class="nav-link" onclick="scrollToSection('gallery')">Gallery</span>
+        </div>
+        <button class="btn-primary" style="padding:12px 30px;font-size:11px;" onclick="scrollToSection('configurator')">Book Test Drive</button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <canvas class="hero-particles" id="heroParticles"></canvas>
+        <div class="hero-content">
+            <div class="hero-subtitle" id="heroSub">Since 1913</div>
+            <h1 class="hero-title" id="heroTitle">
+                <span style="display:block;">Power.</span>
+                <span style="display:block;">Beauty.</span>
+                <span style="display:block;" class="accent">Soul.</span>
+            </h1>
+            <p style="max-width:500px;color:#888;margin-top:30px;line-height:1.8;font-size:16px;" id="heroDesc">
+                Where British craftsmanship meets relentless performance. Every Aston Martin is a masterpiece engineered for those who refuse to compromise.
+            </p>
+            <div class="hero-cta" id="heroCta">
+                <button class="btn-primary" onclick="scrollToSection('vehicles')">Explore Lineup</button>
+                <button class="btn-outline" onclick="scrollToSection('configurator')">Configure Yours</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+        <div class="marquee-content">
+            <span>DBS Superleggera</span><span class="accent">Vantage</span><span>DB12</span><span class="accent">Valkyrie</span><span>DBX</span><span class="accent">Vanquish</span><span>DBS Superleggera</span><span class="accent">Vantage</span><span>DB12</span><span class="accent">Valkyrie</span><span>DBX</span><span class="accent">Vanquish</span>
+        </div>
+    </div>
+
+    <!-- Vehicles -->
+    <section class="section" id="vehicles">
+        <div class="reveal">
+            <div class="section-label">The Collection</div>
+            <h2 class="section-title">Choose Your <span style="color:#00d4aa;font-style:italic;">Masterpiece</span></h2>
+            <p style="color:#888;margin-top:20px;max-width:600px;line-height:1.8;">Six extraordinary vehicles. Each one a testament to over a century of British engineering excellence and uncompromising design philosophy.</p>
+        </div>
+        <div class="vehicles-grid">
+            <div class="vehicle-card reveal" data-tilt>
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/19fc7b704-4e2c-4c45-9808-2b8827d94faf.png" alt="DBS">
+                <div class="vehicle-card-overlay">
+                    <div class="vehicle-card-tag">Grand Tourer</div>
+                    <div class="vehicle-card-name">DBS Superleggera</div>
+                    <p style="color:#888;font-size:13px;line-height:1.6;">The ultimate expression of Aston Martin's grand touring philosophy.</p>
+                    <div class="vehicle-card-specs">
+                        <div class="spec-item"><div class="spec-value">715</div><div class="spec-label">BHP</div></div>
+                        <div class="spec-item"><div class="spec-value">3.4s</div><div class="spec-label">0-60 MPH</div></div>
+                        <div class="spec-item"><div class="spec-value">211</div><div class="spec-label">MPH Top</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="vehicle-card reveal" data-tilt>
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/175302712-3c5b-4155-a6d1-8517cb042960.png" alt="Vantage">
+                <div class="vehicle-card-overlay">
+                    <div class="vehicle-card-tag">Sports Car</div>
+                    <div class="vehicle-card-name">Vantage V8</div>
+                    <p style="color:#888;font-size:13px;line-height:1.6;">Pure driving emotion distilled into its most potent form.</p>
+                    <div class="vehicle-card-specs">
+                        <div class="spec-item"><div class="spec-value">503</div><div class="spec-label">BHP</div></div>
+                        <div class="spec-item"><div class="spec-value">3.5s</div><div class="spec-label">0-60 MPH</div></div>
+                        <div class="spec-item"><div class="spec-value">195</div><div class="spec-label">MPH Top</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="vehicle-card reveal" data-tilt>
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/12c375d3e-ff2c-4f56-bbfc-7f15ad3cabef.png" alt="DB12">
+                <div class="vehicle-card-overlay">
+                    <div class="vehicle-card-tag">Super Tourer</div>
+                    <div class="vehicle-card-name">DB12</div>
+                    <p style="color:#888;font-size:13px;line-height:1.6;">The world's first super tourer. Unprecedented performance meets luxury.</p>
+                    <div class="vehicle-card-specs">
+                        <div class="spec-item"><div class="spec-value">671</div><div class="spec-label">BHP</div></div>
+                        <div class="spec-item"><div class="spec-value">3.2s</div><div class="spec-label">0-60 MPH</div></div>
+                        <div class="spec-item"><div class="spec-value">202</div><div class="spec-label">MPH Top</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="vehicle-card reveal" data-tilt>
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/10e417cae-30e6-4c9e-94e7-05354e2787be.png" alt="Valkyrie">
+                <div class="vehicle-card-overlay">
+                    <div class="vehicle-card-tag">Hypercar</div>
+                    <div class="vehicle-card-name">Valkyrie</div>
+                    <p style="color:#888;font-size:13px;line-height:1.6;">Born from Formula 1. Built for the road. The pinnacle of automotive engineering.</p>
+                    <div class="vehicle-card-specs">
+                        <div class="spec-item"><div class="spec-value">1,139</div><div class="spec-label">BHP</div></div>
+                        <div class="spec-item"><div class="spec-value">2.5s</div><div class="spec-label">0-60 MPH</div></div>
+                        <div class="spec-item"><div class="spec-value">250</div><div class="spec-label">MPH Top</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="vehicle-card reveal" data-tilt>
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/1977ab3f9-e508-4e11-b1b1-5524adbbfe2a.png" alt="DBX">
+                <div class="vehicle-card-overlay">
+                    <div class="vehicle-card-tag">Luxury SUV</div>
+                    <div class="vehicle-card-name">DBX707</div>
+                    <p style="color:#888;font-size:13px;line-height:1.6;">The world's most powerful luxury SUV. No compromises, anywhere.</p>
+                    <div class="vehicle-card-specs">
+                        <div class="spec-item"><div class="spec-value">697</div><div class="spec-label">BHP</div></div>
+                        <div class="spec-item"><div class="spec-value">3.1s</div><div class="spec-label">0-60 MPH</div></div>
+                        <div class="spec-item"><div class="spec-value">193</div><div class="spec-label">MPH Top</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="vehicle-card reveal" data-tilt style="background:linear-gradient(135deg,#111,#1a1a1a);display:flex;align-items:center;justify-content:center;">
+                <div style="text-align:center;padding:40px;">
+                    <div style="font-size:48px;margin-bottom:20px;">⚡</div>
+                    <div class="vehicle-card-name" style="font-size:24px;">Coming 2026</div>
+                    <p style="color:#888;font-size:13px;line-height:1.6;margin-top:10px;">The first all-electric Aston Martin. The future of performance.</p>
+                    <button class="btn-outline" style="margin-top:30px;padding:12px 30px;font-size:11px;">Notify Me</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance -->
+    <section class="section perf-section" id="performance">
+        <div class="reveal">
+            <div class="section-label">Engineering Excellence</div>
+            <h2 class="section-title">Numbers That <span style="color:#00d4aa;font-style:italic;">Speak</span></h2>
+        </div>
+        <div class="perf-grid">
+            <div class="perf-card reveal">
+                <div class="perf-icon">⚡</div>
+                <div class="perf-value"><span class="counter" data-target="1139">0</span></div>
+                <div class="perf-unit">BHP</div>
+                <div class="perf-label">Peak Power Output</div>
+            </div>
+            <div class="perf-card reveal">
+                <div class="perf-icon">🏎️</div>
+                <div class="perf-value"><span class="counter" data-target="250">0</span></div>
+                <div class="perf-unit">MPH</div>
+                <div class="perf-label">Top Speed Record</div>
+            </div>
+            <div class="perf-card reveal">
+                <div class="perf-icon">⏱️</div>
+                <div class="perf-value"><span class="counter" data-target="25">0</span></div>
+                <div class="perf-unit">SECONDS</div>
+                <div class="perf-label">0-60 MPH (Valkyrie)</div>
+            </div>
+            <div class="perf-card reveal">
+                <div class="perf-icon">🏆</div>
+                <div class="perf-value"><span class="counter" data-target="110">0</span></div>
+                <div class="perf-unit">YEARS</div>
+                <div class="perf-label">Of British Heritage</div>
+            </div>
+        </div>
+
+        <!-- Performance Chart -->
+        <div style="margin-top:100px;" class="reveal">
+            <h3 style="font-family:'Cinzel',serif;font-size:24px;margin-bottom:40px;text-align:center;">Performance Comparison</h3>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:flex-end;height:300px;padding:0 20px;">
+                <div class="chart-bar-container" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+                    <div class="chart-bar" style="width:100%;background:linear-gradient(to top,#00d4aa,#00a88a);border-radius:4px 4px 0 0;height:0;" data-height="71.5"></div>
+                    <div style="font-size:11px;color:#888;letter-spacing:2px;">DBS</div>
+                    <div style="font-size:18px;font-weight:600;">715</div>
+                </div>
+                <div class="chart-bar-container" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+                    <div class="chart-bar" style="width:100%;background:linear-gradient(to top,#00d4aa,#00a88a);border-radius:4px 4px 0 0;height:0;" data-height="50.3"></div>
+                    <div style="font-size:11px;color:#888;letter-spacing:2px;">VANTAGE</div>
+                    <div style="font-size:18px;font-weight:600;">503</div>
+                </div>
+                <div class="chart-bar-container" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+                    <div class="chart-bar" style="width:100%;background:linear-gradient(to top,#00d4aa,#00a88a);border-radius:4px 4px 0 0;height:0;" data-height="67.1"></div>
+                    <div style="font-size:11px;color:#888;letter-spacing:2px;">DB12</div>
+                    <div style="font-size:18px;font-weight:600;">671</div>
+                </div>
+                <div class="chart-bar-container" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+                    <div class="chart-bar" style="width:100%;background:linear-gradient(to top,#fff,#00d4aa);border-radius:4px 4px 0 0;height:0;" data-height="100"></div>
+                    <div style="font-size:11px;color:#00d4aa;letter-spacing:2px;">VALKYRIE</div>
+                    <div style="font-size:18px;font-weight:600;color:#00d4aa;">1,139</div>
+                </div>
+                <div class="chart-bar-container" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+                    <div class="chart-bar" style="width:100%;background:linear-gradient(to top,#00d4aa,#00a88a);border-radius:4px 4px 0 0;height:0;" data-height="69.7"></div>
+                    <div style="font-size:11px;color:#888;letter-spacing:2px;">DBX707</div>
+                    <div style="font-size:18px;font-weight:600;">697</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Configurator -->
+    <section class="section configurator" id="configurator">
+        <div class="reveal">
+            <div class="section-label">Personalization</div>
+            <h2 class="section-title">Build Your <span style="color:#00d4aa;font-style:italic;">Dream</span></h2>
+        </div>
+        <div class="config-container">
+            <div class="config-preview reveal">
+                <img id="configImage" src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/19fc7b704-4e2c-4c45-9808-2b8827d94faf.png" alt="Config">
+                <div style="position:absolute;bottom:20px;left:20px;background:rgba(0,0,0,0.8);padding:15px 25px;border-radius:4px;backdrop-filter:blur(10px);">
+                    <div style="font-size:10px;letter-spacing:3px;color:#00d4aa;text-transform:uppercase;">Live Preview</div>
+                    <div style="font-family:'Cinzel',serif;font-size:18px;margin-top:5px;" id="configModelName">DBS Superleggera</div>
+                </div>
+            </div>
+            <div class="config-panel reveal">
+                <div class="config-option-group">
+                    <div class="config-option-label">Select Model</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                        <div class="wheel-option active" onclick="selectModel(this,'DBS Superleggera',285000,'https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/19fc7b704-4e2c-4c45-9808-2b8827d94faf.png')">DBS</div>
+                        <div class="wheel-option" onclick="selectModel(this,'Vantage V8',165000,'https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/175302712-3c5b-4155-a6d1-8517cb042960.png')">Vantage</div>
+                        <div class="wheel-option" onclick="selectModel(this,'DB12',245000,'https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/12c375d3e-ff2c-4f56-bbfc-7f15ad3cabef.png')">DB12</div>
+                        <div class="wheel-option" onclick="selectModel(this,'Valkyrie',3000000,'https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/10e417cae-30e6-4c9e-94e7-05354e2787be.png')">Valkyrie</div>
+                        <div class="wheel-option" onclick="selectModel(this,'DBX707',240000,'https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/1977ab3f9-e508-4e11-b1b1-5524adbbfe2a.png')">DBX</div>
+                    </div>
+                </div>
+                <div class="config-option-group">
+                    <div class="config-option-label">Exterior Color</div>
+                    <div class="color-options">
+                        <div class="color-swatch active" style="background:#0a0a0a;" onclick="selectColor(this,'#0a0a0a','Midnight Black')"></div>
+                        <div class="color-swatch" style="background:#1a4d2e;" onclick="selectColor(this,'#1a4d2e','British Racing Green')"></div>
+                        <div class="color-swatch" style="background:#c0c0c0;" onclick="selectColor(this,'#c0c0c0','Platinum White')"></div>
+                        <div class="color-swatch" style="background:#1a3a6b;" onclick="selectColor(this,'#1a3a6b','Quantum Silver')"></div>
+                        <div class="color-swatch" style="background:#8b0000;" onclick="selectColor(this,'#8b0000','Magma Red')"></div>
+                        <div class="color-swatch" style="background:#f5e6d3;" onclick="selectColor(this,'#f5e6d3','Cameo White')"></div>
+                    </div>
+                    <div style="margin-top:15px;font-size:13px;color:#888;" id="colorName">Midnight Black</div>
+                </div>
+                <div class="config-option-group">
+                    <div class="config-option-label">Wheel Design</div>
+                    <div class="wheel-options">
+                        <div class="wheel-option active" onclick="selectWheel(this,0)">20" Standard</div>
+                        <div class="wheel-option" onclick="selectWheel(this,8500)">21" Sport</div>
+                        <div class="wheel-option" onclick="selectWheel(this,15000)">22" Carbon</div>
+                    </div>
+                </div>
+                <div class="config-option-group">
+                    <div class="config-option-label">Interior</div>
+                    <div class="wheel-options">
+                        <div class="wheel-option active" onclick="selectInterior(this,0)">Obsidian Black</div>
+                        <div class="wheel-option" onclick="selectInterior(this,12000)">Saddle Tan</div>
+                        <div class="wheel-option" onclick="selectInterior(this,18000)">Arctic White</div>
+                    </div>
+                </div>
+                <div class="config-price">
+                    <div class="config-price-label">Estimated Price</div>
+                    <div class="config-price-value" id="configPrice">$285,000</div>
+                    <button class="btn-primary" style="margin-top:30px;width:100%;">Request Configuration</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heritage Timeline -->
+    <section class="section timeline-section" id="heritage">
+        <div class="reveal">
+            <div class="section-label">Our Legacy</div>
+            <h2 class="section-title">A Century of <span style="color:#00d4aa;font-style:italic;">Excellence</span></h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1913</div>
+                <div class="timeline-event">Lionel Martin and Robert Bamford found Aston Martin in London, beginning a legacy of British automotive excellence.</div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1959</div>
+                <div class="timeline-event">DB4 launches, establishing Aston Martin as a maker of the world's most beautiful grand tourers.</div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">1964</div>
+                <div class="timeline-event">James Bond drives the DB5 in Goldfinger, forever linking Aston Martin with sophistication and adventure.</div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2005</div>
+                <div class="timeline-event">DB9 redefines the grand tourer for a new generation, blending classic beauty with modern performance.</div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2019</div>
+                <div class="timeline-event">Valkyrie hypercar unveiled — the most extreme road car ever created, born from Formula 1 technology.</div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2024</div>
+                <div class="timeline-event">DB12 launches as the world's first super tourer, pushing boundaries of performance and luxury.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sound Visualizer -->
+    <section class="section sound-section">
+        <div class="reveal" style="text-align:center;">
+            <div class="section-label" style="justify-content:center;">The Sound</div>
+            <h2 class="section-title">Hear The <span style="color:#00d4aa;font-style:italic;">Roar</span></h2>
+            <p style="color:#888;margin-top:20px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.8;">The symphony of a naturally aspirated V12. Pure, unfiltered emotion.</p>
+        </div>
+        <div class="sound-visualizer" id="soundVisualizer"></div>
+        <div class="sound-controls">
+            <div>
+                <div class="sound-label">Idle</div>
+                <div style="font-size:12px;color:#666;margin-top:5px;">800 RPM</div>
+            </div>
+            <button class="sound-btn play" id="soundToggle" onclick="toggleSound()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            </button>
+            <div>
+                <div class="sound-label">Redline</div>
+                <div style="font-size:12px;color:#666;margin-top:5px;">7,500 RPM</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+        <div class="reveal">
+            <div class="section-label">Gallery</div>
+            <h2 class="section-title">Moments of <span style="color:#00d4aa;font-style:italic;">Beauty</span></h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/19fc7b704-4e2c-4c45-9808-2b8827d94faf.png" alt="Gallery 1">
+                <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg></div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/175302712-3c5b-4155-a6d1-8517cb042960.png" alt="Gallery 2">
+                <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg></div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/12c375d3e-ff2c-4f56-bbfc-7f15ad3cabef.png" alt="Gallery 3">
+                <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg></div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/13d4c14cb-8c40-4b62-bda5-125a65b17ace.png" alt="Gallery 4">
+                <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg></div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/10e417cae-30e6-4c9e-94e7-05354e2787be.png" alt="Gallery 5">
+                <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg></div>
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox(this)">
+                <img src="https://image.qwenlm.ai/public_source/151721a3-e217-4919-8f84-470f7f5621ae/1977ab3f9-e508-4e11-b1b1-5524adbbfe2a.png" alt="Gallery 6">
+                <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">ASTON MARTIN</div>
+                <p class="footer-desc">Power, Beauty and Soul. Since 1913, Aston Martin has crafted some of the world's most desirable automobiles, blending British craftsmanship with relentless performance.</p>
+                <div style="display:flex;gap:15px;margin-top:30px;">
+                    <div style="width:40px;height:40px;border:1px solid rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.borderColor='#00d4aa'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">𝕏</div>
+                    <div style="width:40px;height:40px;border:1px solid rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.borderColor='#00d4aa'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">IG</div>
+                    <div style="width:40px;height:40px;border:1px solid rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.borderColor='#00d4aa'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">YT</div>
+                    <div style="width:40px;height:40px;border:1px solid rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.borderColor='#00d4aa'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">FB</div>
+                </div>
+            </div>
+            <div>
+                <div class="footer-heading">Vehicles</div>
+                <div class="footer-link">DBS Superleggera</div>
+                <div class="footer-link">Vantage</div>
+                <div class="footer-link">DB12</div>
+                <div class="footer-link">Valkyrie</div>
+                <div class="footer-link">DBX707</div>
+            </div>
+            <div>
+                <div class="footer-heading">Experience</div>
+                <div class="footer-link">Book Test Drive</div>
+                <div class="footer-link">Configure</div>
+                <div class="footer-link">Find Dealer</div>
+                <div class="footer-link">Motorsport</div>
+                <div class="footer-link">Events</div>
+            </div>
+            <div>
+                <div class="footer-heading">Company</div>
+                <div class="footer-link">About Us</div>
+                <div class="footer-link">Heritage</div>
+                <div class="footer-link">Careers</div>
+                <div class="footer-link">Press</div>
+                <div class="footer-link">Contact</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2024 Aston Martin Lagonda. All rights reserved.</div>
+            <div style="display:flex;gap:30px;">
+                <span style="cursor:pointer;">Privacy Policy</span>
+                <span style="cursor:pointer;">Terms of Use</span>
+                <span style="cursor:pointer;">Cookies</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>// Preloader
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const preloader = document.getElementById('preloader');
+    preloader.style.opacity = '0';
+    setTimeout(() => { preloader.style.display = 'none'; initAnimations(); }, 800);
+  }, 2200);
+});
+
+// Custom Cursor
+const cursorDot = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursorDot.style.left = mouseX - 3 + 'px';
+  cursorDot.style.top = mouseY - 3 + 'px';
+});
+
+function animateCursor() {
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
+  cursorRing.style.left = ringX - 20 + 'px';
+  cursorRing.style.top = ringY - 20 + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, button, .nav-link, .vehicle-card, .color-swatch, .wheel-option, .gallery-item, .timeline-item').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+});
+
+// Navigation scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 100) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Hero Parallax
+window.addEventListener('scroll', () => {
+  const heroBg = document.getElementById('heroBg');
+  if (heroBg) heroBg.style.transform = `scale(1.1) translateY(${window.scrollY * 0.3}px)`;
+});
+
+// Hero Particles
+const canvas = document.getElementById('heroParticles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2;
+    this.speedX = (Math.random() - 0.5) * 0.5;
+    this.speedY = (Math.random() - 0.5) * 0.5;
+    this.opacity = Math.random() * 0.5;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+  }
+  draw() {
+    ctx.fillStyle = `rgba(0, 212, 170, ${this.opacity})`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// Reveal on Scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Counter Animation
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counter = entry.target;
+      const target = parseInt(counter.dataset.target);
+      const duration = 2000;
+      const start = performance.now();
+
+      function updateCounter(currentTime) {
+        const elapsed = currentTime - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = Math.floor(target * eased).toLocaleString();
+        if (progress < 1) requestAnimationFrame(updateCounter);
+        else counter.textContent = target.toLocaleString();
+      }
+      requestAnimationFrame(updateCounter);
+      counterObserver.unobserve(counter);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// Chart Bars Animation
+const chartObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.chart-bar');
+      bars.forEach((bar, i) => {
+        setTimeout(() => {
+          bar.style.height = bar.dataset.height + '%';
+          bar.style.transition = 'height 1s cubic-bezier(0.16, 1, 0.3, 1)';
+        }, i * 150);
+      });
+      chartObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.chart-bar-container').forEach(el => {
+  chartObserver.observe(el.parentElement);
+});
+
+// Configurator
+let configBasePrice = 285000;
+let configWheelPrice = 0;
+let configInteriorPrice = 0;
+
+function selectModel(el, name, price, img) {
+  el.parentElement.querySelectorAll('.wheel-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  configBasePrice = price;
+  document.getElementById('configModelName').textContent = name;
+  document.getElementById('configImage').src = img;
+  updatePrice();
+}
+
+function selectColor(el, color, name) {
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('colorName').textContent = name;
+  // Apply color overlay to image
+  const img = document.getElementById('configImage');
+  img.style.filter = `hue-rotate(${getColorHue(color)}deg) saturate(1.2)`;
+}
+
+function getColorHue(hex) {
+  const colors = { '#0a0a0a': 0, '#1a4d2e': 120, '#c0c0c0': 0, '#1a3a6b': 220, '#8b0000': 0, '#f5e6d3': 30 };
+  return colors[hex] || 0;
+}
+
+function selectWheel(el, price) {
+  el.parentElement.querySelectorAll('.wheel-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  configWheelPrice = price;
+  updatePrice();
+}
+
+function selectInterior(el, price) {
+  el.parentElement.querySelectorAll('.wheel-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  configInteriorPrice = price;
+  updatePrice();
+}
+
+function updatePrice() {
+  const total = configBasePrice + configWheelPrice + configInteriorPrice;
+  document.getElementById('configPrice').textContent = '$' + total.toLocaleString();
+}
+
+// Sound Visualizer
+const visualizer = document.getElementById('soundVisualizer');
+const barCount = 80;
+const bars = [];
+let soundPlaying = false;
+let soundIntensity = 0.3;
+
+for (let i = 0; i < barCount; i++) {
+  const bar = document.createElement('div');
+  bar.className = 'sound-bar';
+  bar.style.height = '10px';
+  visualizer.appendChild(bar);
+  bars.push(bar);
+}
+
+function animateSound() {
+  if (!soundPlaying) {
+    bars.forEach(bar => {
+      const currentH = parseFloat(bar.style.height);
+      bar.style.height = (currentH * 0.9 + 10 * 0.1) + 'px';
+    });
+    return;
+  }
+
+  bars.forEach((bar, i) => {
+    const center = barCount / 2;
+    const dist = Math.abs(i - center) / center;
+    const baseHeight = (1 - dist * 0.5) * 150 * soundIntensity;
+    const noise = Math.random() * 50 * soundIntensity;
+    const h = baseHeight + noise;
+    bar.style.height = h + 'px';
+
+    // Color gradient based on height
+    const ratio = h / 200;
+    if (ratio > 0.7) {
+      bar.style.background = 'linear-gradient(to top, #ff3333, #ff6666)';
+    } else if (ratio > 0.4) {
+      bar.style.background = 'linear-gradient(to top, #00d4aa, #fff)';
+    } else {
+      bar.style.background = 'linear-gradient(to top, #00d4aa, #00a88a)';
+    }
+  });
+
+  requestAnimationFrame(animateSound);
+}
+
+function toggleSound() {
+  soundPlaying = !soundPlaying;
+  const btn = document.getElementById('soundToggle');
+  if (soundPlaying) {
+    btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    animateSound();
+    // Ramp up intensity
+    let ramp = setInterval(() => {
+      soundIntensity = Math.min(soundIntensity + 0.05, 1);
+      if (soundIntensity >= 1) clearInterval(ramp);
+    }, 100);
+  } else {
+    btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    soundIntensity = 0.1;
+  }
+}
+
+// Lightbox
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  document.getElementById('lightboxImg').src = img.src;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// GSAP Animations
+function initAnimations() {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero animations
+  gsap.from('#heroSub', { opacity: 0, y: 30, duration: 1, delay: 0.2 });
+  gsap.from('#heroTitle', { opacity: 0, y: 50, duration: 1.2, delay: 0.4 });
+  gsap.from('#heroDesc', { opacity: 0, y: 30, duration: 1, delay: 0.8 });
+  gsap.from('#heroCta', { opacity: 0, y: 30, duration: 1, delay: 1 });
+
+  // Parallax on scroll
+  gsap.to('#heroBg', {
+    yPercent: 30,
+    ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+  });
+}
+
+// 3D Tilt Effect on Vehicle Cards
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / 20;
+    const rotateY = (centerX - x) / 20;
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+    card.style.transition = 'transform 0.5s ease';
+  });
+  card.addEventListener('mouseenter', () => {
+    card.style.transition = 'none';
+  });
+});
+
+// Timeline interaction
+document.querySelectorAll('.timeline-item').forEach(item => {
+  item.addEventListener('mouseenter', () => {
+    document.querySelectorAll('.timeline-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// Smooth scroll for all anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Keyboard navigation for lightbox
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});</script>
+</body>
+</html>
+
