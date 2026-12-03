@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { cartTotals, placeOrder, money, emailOrderReceipt, subscribeNewsletter } from '../lib/store.js'
-import ProductArt from '../components/ProductArt.jsx'
+import ProductImage from '../components/ProductImage.jsx'
 import { toast } from '../components/ui.jsx'
 
 const STEPS = ['Information', 'Shipping', 'Payment']
@@ -133,7 +133,7 @@ export default function Checkout() {
           <ul>
             {t.lines.map((l) => (
               <li key={l.productId + l.color}>
-                <span className="thumb"><ProductArt art={l.product.art} seed={4} /></span>
+                <span className="thumb"><ProductImage id={l.productId} art={l.product.art} index={2} w={160} alt={l.product.title} /></span>
                 <div><b>{l.product.title}</b><small>{l.color} × {l.qty}</small></div>
                 <span>{money(l.product.price * l.qty)}</span>
               </li>

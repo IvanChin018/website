@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getProducts, subscribe, money } from '../lib/store.js'
 import { collections, bundles } from '../data/catalog.js'
+import { editorial } from '../data/images.js'
 import { trendingIds } from '../ai/agent.js'
 import { ProductCard } from '../components/ui.jsx'
-import ProductArt from '../components/ProductArt.jsx'
+import ProductImage from '../components/ProductImage.jsx'
 
 export default function Home() {
   const [, force] = useState(0)
@@ -17,6 +18,19 @@ export default function Home() {
 
   return (
     <div className="page">
+      <div className="ann">Autumn restock live · Free shipping over $75 · <b>100-night trial</b> on every object</div>
+
+      {/* ── Press marquee ── */}
+      <section className="press" aria-label="As seen in">
+        <div className="press__track">
+          {[0, 1].map((k) => (
+            <span key={k} style={{ display: 'inline-flex', gap: 64 }}>
+              <span><b>Monocle</b></span><span><i>Kinfolk</i></span><span><b>Wallpaper*</b></span><span>The Verge</span><span><i>Dezeen</i></span><span>Fast Company</span><span><b>GQ</b></span><span>Domus</span>
+            </span>
+          ))}
+        </div>
+      </section>
+
       {/* ── Hero ── */}
       <section className="hero wrap">
         <div className="hero__copy">
@@ -34,7 +48,7 @@ export default function Home() {
           </ul>
         </div>
         <div className="hero__art">
-          <ProductArt art={hero.art} seed={1} />
+          <ProductImage id={hero.id} art={hero.art} index={0} w={1200} eager alt={hero.title} />
           <div className="hero__tag">{hero.title} · {money(hero.price)}</div>
         </div>
       </section>
@@ -47,12 +61,25 @@ export default function Home() {
             const ps = c.ids.map((id) => byId[id])
             return (
               <Link key={c.handle} to={`/collections/${c.handle}`} className={`col col--${i % 3}`}>
-                <div className="col__art">{ps.slice(0, 3).map((p, j) => <ProductArt key={p.id} art={p.art} seed={j} />)}</div>
+                <div className="col__art"><img className="col__photo" src={editorial.collection[c.handle]} alt={c.title} loading="lazy" /></div>
                 <h3>{c.title}</h3>
                 <p>{ps.length} pieces</p>
               </Link>
             )
           })}
+        </div>
+      </section>
+
+            {/* ── Editorial: materials ── */}
+      <section className="wrap sec">
+        <div className="editorial reveal">
+          <div className="editorial__img"><img src={editorial.craft} alt="Hands working leather in the MONODESK studio" loading="lazy" /></div>
+          <div className="editorial__copy">
+            <span className="eyebrow">The making of</span>
+            <h2>Four materials. Nothing they can't justify.</h2>
+            <p>Full-grain leather from a family tannery in Tuscany. Honed basalt from a quarry we visit twice a year. Solid brass that dulls beautifully. CNC-machined aluminium, deburred by hand. Every object must earn its material — or it doesn't ship.</p>
+            <Link to="/about" className="linkbtn">Read the standards →</Link>
+          </div>
         </div>
       </section>
 
@@ -82,7 +109,7 @@ export default function Home() {
             const was = items.reduce((s, p) => s + p.price, 0)
             return (
               <Link to={`/bundles/${b.handle}`} key={b.handle} className="bundlecard">
-                <div className="bundlecard__art">{items.map((p, i) => <ProductArt key={p.id} art={p.art} seed={i} />)}</div>
+                <div className="bundlecard__art">{items.map((p, i) => <ProductImage key={p.id} id={p.id} art={p.art} index={i} w={480} alt={p.title} />)}</div>
                 <h3>{b.title}</h3>
                 <p>{b.blurb}</p>
                 <span className="price">{money(Math.round(was * (1 - b.discountPct / 100)))} <s>{money(was)}</s> <em>−{b.discountPct}%</em></span>
@@ -114,6 +141,16 @@ export default function Home() {
           ))}
         </div>
       </section>
+    
+      {/* ── Customer story ── */}
+      <section className="wrap sec">
+        <div className="bigquote">
+          <img className="bg" src={editorial.quoteBg} alt="" loading="lazy" />
+          <blockquote>“Six months in and my desk finally feels like a place I think better at. The mat has aged into something I'd hate to replace.”</blockquote>
+          <cite>— Marta L. · Verified buyer · Rotterdam</cite>
+        </div>
+      </section>
+
     </div>
   )
 }

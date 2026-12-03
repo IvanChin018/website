@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { getOrder, advanceOrders, subscribe, money } from '../lib/store.js'
-import ProductArt from '../components/ProductArt.jsx'
+import ProductImage from '../components/ProductImage.jsx'
 
 const STAGES = ['Payment authorised', 'Packing at bench', 'Handed to carrier', 'In transit', 'Delivered']
 
@@ -58,7 +58,7 @@ export default function OrderStatus() {
           <ul className="order__items">
             {o.lines.map((l) => (
               <li key={l.productId + l.color}>
-                <Link to={`/product/${l.handle}`} className="thumb"><ProductArt art={l.image} seed={6} /></Link>
+                <Link to={`/product/${l.handle}`} className="thumb"><ProductImage id={l.id || null} photo={l.photo || null} art={{ kind: "mat", accent: "#8a8a8a" }} index={0} w={160} alt={l.title || "Item"} /></Link>
                 <div><Link to={`/product/${l.handle}`}><b>{l.title}</b></Link><small>{l.color} × {l.qty}</small></div>
                 <span>{money(l.unitPrice * l.qty)}</span>
               </li>
