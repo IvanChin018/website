@@ -1,0 +1,24 @@
+{
+  "name": "monodesk-storefront",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MONODESK — a fully functional, autonomous minimal desk equipment storefront (Shopify-style headless commerce)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "seed": "node scripts/seed.mjs",
+    "autonomous": "node scripts/autonomous.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}
