@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { QUESTIONS, recommend } from '../ai/stylist.js'
 import { addToCart, money, getProduct } from '../lib/store.js'
-import ProductArt from '../components/ProductArt.jsx'
+import ProductImage from '../components/ProductImage.jsx'
 import { toast } from '../components/ui.jsx'
 
 export default function Stylist() {
@@ -70,7 +70,7 @@ export default function Stylist() {
       <ul className="rec">
         {result.setup.map((p, i) => (
           <li key={p.id} className="rec__item">
-            <Link to={`/product/${p.handle}`} className="rec__art"><ProductArt art={p.art} seed={i} /></Link>
+            <Link to={`/product/${p.handle}`} className="rec__art"><ProductImage id={p.id} art={p.art} index={0} w={480} alt={p.title} /></Link>
             <div className="rec__body">
               <span className="rec__n">{i + 1}</span>
               <h3><Link to={`/product/${p.handle}`}>{p.title}</Link> <span className="price">{money(p.price)}</span></h3>

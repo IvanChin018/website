@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { cartTotals, setQty, removeFromCart, subscribe, money, applyCoupon, addToCart, getProduct } from '../lib/store.js'
-import ProductArt from './ProductArt.jsx'
+import ProductImage from './ProductImage.jsx'
 import { toast } from './ui.jsx'
 import { getProducts } from '../lib/store.js'
 
@@ -51,7 +51,7 @@ export default function CartDrawer({ open, onClose }) {
               {t.lines.map((l) => (
                 <li key={l.productId + l.color}>
                   <Link to={`/product/${l.product.handle}`} onClick={onClose} className="line__img">
-                    <ProductArt art={l.product.art} seed={9} />
+                    <ProductImage id={l.productId} art={l.product.art} index={1} w={200} alt={l.product.title} />
                   </Link>
                   <div className="line__info">
                     <Link to={`/product/${l.product.handle}`} onClick={onClose}>{l.product.title}</Link>

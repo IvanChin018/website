@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { getProduct, getProducts, addToCart, money, subscribe, toggleWish, getState, getReviews, addReview, track } from '../lib/store.js'
-import ProductArt from '../components/ProductArt.jsx'
+import ProductImage from '../components/ProductImage.jsx'
 import { ProductCard, toast } from '../components/ui.jsx'
 
 export default function Product() {
@@ -13,9 +13,11 @@ export default function Product() {
   const [color, setColor] = useState(p?.colors[0]?.name)
   const [qty, setQtyLocal] = useState(1)
   const [tab, setTab] = useState('story')
+  const [shot, setShot] = useState(0)
+  const [zoom, setZoom] = useState(null)
 
   useEffect(() => { if (p) { track('product_view', { id: p.id }); document.title = `${p.title} — MONODESK` } }, [p?.id])
-  useEffect(() => { setColor(getProduct(handle)?.colors[0]?.name); setQtyLocal(1) }, [handle])
+  useEffect(() => { setColor(getProduct(handle)?.colors[0]?.name); setQtyLocal(1); setShot(0) }, [handle])
 
   const reviews = p ? getReviews(p.id) : []
   const wished = p ? getState().wishlist.includes(p.id) : false
@@ -40,14 +42,22 @@ export default function Product() {
 
       <div className="pdp__top">
         <div className="pdp__gallery">
-          <div className="pdp__main-art"><ProductArt art={p.art} seed={3} /></div>
+          <div className="pdp__main-art" onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }) }} onMouseLeave={() => setZoom(null)}>
+            <ProductImage id={p.id} art={p.art} index={shot} w={1100} eager alt={`${p.title} — studio view ${shot + 1}`} zoom={zoom} />
+            <span className="pdp__zoomhint">Hover to zoom</span>
+            <div className="pdp__gallerynav">
+              {[0, 1, 2, 3].map((i) => (
+                <button key={i} className={shot === i ? 'on' : ''} onClick={() => setShot(i)} aria-label={`View ${i + 1}`}>{i + 1}</button>
+              ))}
+            </div>
+          </div>
           <div className="pdp__thumbs">
-            {p.colors.map((c, i) => (
-              <button key={c.name} className={color === c.name ? 'on' : ''} onClick={() => setColor(c.name)} aria-label={c.name}>
-                <ProductArt art={{ kind: p.art.kind, accent: c.hex }} seed={10 + i} />
+            {[0, 1, 2, 3].map((i) => (
+              <button key={i} className={shot === i ? 'on' : ''} onClick={() => setShot(i)} aria-label={`Studio view ${i + 1}`}>
+                <ProductImage id={p.id} art={p.art} index={i} w={240} alt={`${p.title} view ${i + 1}`} />
               </button>
             ))}
-            <span className="pdp__shotnote">Generative studio views · colour {color}</span>
+            <span className="pdp__shotnote">Studio photography · {p.colors.length} finishes: {p.colors.map((c) => c.name).join(' / ')}</span>
           </div>
         </div>
 
@@ -92,7 +102,7 @@ export default function Product() {
             <div className="pdp__xsell">
               <span>Goes perfectly with</span>
               <div className="pdp__xsell-row">
-                <Link to={`/product/${bundleMate.handle}`} className="pdp__xsell-art"><ProductArt art={bundleMate.art} seed={7} /></Link>
+                <Link to={`/product/${bundleMate.handle}`} className="pdp__xsell-art"><ProductImage id={bundleMate.id} art={bundleMate.art} index={0} w={360} alt={bundleMate.title} /></Link>
                 <div>
                   <Link to={`/product/${bundleMate.handle}`}><b>{bundleMate.title}</b></Link>
                   <small>{bundleMate.subtitle}</small>

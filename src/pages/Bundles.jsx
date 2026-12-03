@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { bundles } from '../data/catalog.js'
 import { getProducts, getProduct, addToCart, money } from '../lib/store.js'
-import ProductArt from '../components/ProductArt.jsx'
+import ProductImage from '../components/ProductImage.jsx'
 import { toast } from '../components/ui.jsx'
 import { ProductCard } from '../components/ui.jsx'
 
@@ -26,7 +26,7 @@ export default function Bundles({ detail = false }) {
         <ul className="bundle-detail__items">
           {items.map((p, i) => (
             <li key={p.id}>
-              <Link to={`/product/${p.handle}`}><ProductArt art={p.art} seed={i} /></Link>
+              <Link to={`/product/${p.handle}`}><ProductImage id={p.id} art={p.art} index={i} w={480} alt={p.title} /></Link>
               <div><Link to={`/product/${p.handle}`}><b>{p.title}</b></Link><small>{p.subtitle}</small></div>
               <span className="price"><s>{money(p.price)}</s></span>
             </li>
@@ -54,7 +54,7 @@ export default function Bundles({ detail = false }) {
           const was = items.reduce((s, p) => s + p.price, 0)
           return (
             <Link to={`/bundles/${b.handle}`} key={b.handle} className="bundlecard">
-              <div className="bundlecard__art">{items.map((p, i) => <ProductArt key={p.id} art={p.art} seed={i} />)}</div>
+              <div className="bundlecard__art">{items.map((p, i) => <ProductImage key={p.id} id={p.id} art={p.art} index={i} w={480} alt={p.title} />)}</div>
               <h3>{b.title}</h3>
               <p>{b.blurb}</p>
               <span className="price">{money(Math.round(was * (1 - b.discountPct / 100)))} <s>{money(was)}</s> <em>−{b.discountPct}%</em></span>

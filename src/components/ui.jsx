@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { cartCount, subscribe, getProducts, toggleWish, addToCart, getState, money, subscribeNewsletter } from '../lib/store.js'
-import ProductArt from './ProductArt.jsx'
+import ProductImage from './ProductImage.jsx'
 
 // ─── Toasts ──────────────────────────────────────────────────────────────────
 let pushToast = null
@@ -154,7 +154,7 @@ export function ProductCard({ p, compact = false }) {
   return (
     <article className={`card ${compact ? 'card--sm' : ''}`}>
       <Link to={`/product/${p.handle}`} className="card__img" aria-label={p.title}>
-        <ProductArt art={p.art} seed={p.id.charCodeAt(7)} />
+        <ProductImage id={p.id} art={p.art} index={0} w={640} alt={p.title} />
         {badgeText && !p.soldOut && <span className="card__badge">{badgeText}</span>}
         {p.soldOut && <span className="card__soldout">Sold out — restocking</span>}
       </Link>
